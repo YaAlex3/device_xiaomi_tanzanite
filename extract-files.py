@@ -156,7 +156,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/mt6789/libmtkcam_grallocutils.so',
         'vendor/lib64/hw/hwcomposer.mtk_common.so',
         'vendor/lib64/hw/mt6789/android.hardware.graphics.allocator-V2-mediatek.so',
-        'vendor/lib64/hw/mt6789/mapper.mediatek.so',
         'vendor/lib64/libgpud.so',
         'vendor/lib64/libcodec2_fsr.so',
         'vendor/lib64/libcodec2_vpp_AIMEMC_plugin.so',
@@ -167,6 +166,15 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .replace_needed('android.hardware.graphics.common-V6-ndk.so', 'android.hardware.graphics.common-V7-ndk.so')
         .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
+    # Newer StandardMetadataType enums are unknown to the older mapper, spamming
+    # "Failed to get metadata. Mapper error: %d" during boot. No-op that log call.
+    'vendor/lib64/hw/mt6789/mapper.mediatek.so': blob_fixup()
+        .replace_needed('android.hardware.graphics.common-V6-ndk.so', 'android.hardware.graphics.common-V7-ndk.so')
+        .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so')
+        .sig_replace(
+            'e1 03 1f aa e3 03 15 2a e8 70 00 94 bf 1a 00 71',
+            'e1 03 1f aa e3 03 15 2a 1f 20 03 d5 bf 1a 00 71',
+        ),
     'vendor/bin/hw/android.hardware.wifi-service-lazy': blob_fixup()
         .replace_needed('android.hardware.wifi-V3-ndk.so', 'android.hardware.wifi-V4-ndk.so'),
     'vendor/etc/init/v3avpud-64b.rc': blob_fixup()
