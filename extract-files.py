@@ -171,6 +171,12 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.hardware.wifi-V3-ndk.so', 'android.hardware.wifi-V4-ndk.so'),
     'vendor/etc/init/v3avpud-64b.rc': blob_fixup()
         .regex_replace('v3avpud-64b', 'v3avpud'),
+    # H.264 MV_EXT range: use 32-bit loads consistently
+    'vendor/lib64/mt6789/libvcodecdrv_v3a.so': blob_fixup()
+        .sig_replace(
+            'ca 6a 77 f8 4a 6f 00 b9 ca 6a 77 f8',
+            'ca6a77b84a6f00b9ca6a77b8',
+        ),
     'system_ext/priv-app/ImsService/ImsService.apk': blob_fixup()
         .apktool_patch('blob-patches/ImsService'),
     'system_ext/lib64/libimsma.so': blob_fixup()
