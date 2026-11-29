@@ -1111,10 +1111,6 @@ on property:ro.boot.crash_reason=*
   setprop vendor.minidump.crash_reason ${ro.boot.crash_reason}
 # O6 code for HQ-392308 by p-liwenke at 2024/07/15 end
 
-# FPSGO FBT Game
-on boot
-    insmod /vendor/lib/modules/fpsgo.ko
-
 # VSIM service (vendor OSI)
 service osi /system/bin/osi
     class main
