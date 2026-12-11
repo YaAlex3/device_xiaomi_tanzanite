@@ -36,6 +36,8 @@ on init
     write /proc/sys/vm/kswapd_threads 1
 
     # sched
+    # Enable proxy execution (priority inheritance for kernel mutexes)
+    write /sys/kernel/sched_proxy_exec/enable 1
     write /proc/sys/kernel/sched_migration_cost_ns 250000
     write /proc/sys/kernel/sched_latency_ns 4000000
     write /proc/sys/kernel/sched_min_granularity_ns 500000
